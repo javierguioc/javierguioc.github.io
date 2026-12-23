@@ -3,12 +3,14 @@ export type Project = {
   description: string
   codeUrl: string
   demoUrl?: string
+  /** «Demo» when absent. */
+  demoLabel?: string
   thumbnail?: string
   tags?: string[]
   year?: number
 }
 
-export const projects: Project[] = [
+export const aiLab: Project[] = [
   {
     title: 'Emotion Classifier Dashboard',
     description:
@@ -17,7 +19,7 @@ export const projects: Project[] = [
     demoUrl: 'https://huggingface.co/spaces/JavierGuio/emotion_classifier_dashboard',
     thumbnail: '/thumbnails/emotion-classifier.svg',
     tags: ['NLP', 'Hugging Face', 'Demo'],
-    year: new Date().getFullYear(),
+    year: 2025,
   },
   {
     title: 'Attention Explorer',
@@ -27,7 +29,7 @@ export const projects: Project[] = [
     demoUrl: 'https://huggingface.co/spaces/JavierGuio/attention-explorer',
     thumbnail: '/thumbnails/attention-explorer.svg',
     tags: ['Transformers', 'Attention', 'Visualization'],
-    year: new Date().getFullYear(),
+    year: 2025,
   },
   {
     title: 'MultiNER Studio',
@@ -37,7 +39,7 @@ export const projects: Project[] = [
     demoUrl: 'https://huggingface.co/spaces/JavierGuio/MultiNER',
     thumbnail: '/thumbnails/multiner.svg',
     tags: ['NER', 'Multilingual', 'XLM-RoBERTa'],
-    year: new Date().getFullYear(),
+    year: 2025,
   },
   {
     title: 'Creative Text Generation Studio',
@@ -47,7 +49,7 @@ export const projects: Project[] = [
     demoUrl: 'https://huggingface.co/spaces/JavierGuio/textGenerationStudio',
     thumbnail: '/thumbnails/text-generation.svg',
     tags: ['NLP', 'Text Generation', 'DistilGPT-2', 'Transformers'],
-    year: new Date().getFullYear(),
+    year: 2025,
   },
   {
     title: 'Summarizer Hub',
@@ -57,7 +59,7 @@ export const projects: Project[] = [
     demoUrl: 'https://huggingface.co/spaces/JavierGuio/sumarizationHub',
     thumbnail: '/thumbnails/summarizer-hub.svg',
     tags: ['NLP', 'Summarization', 'BART', 'T5', 'TF-IDF'],
-    year: new Date().getFullYear(),
+    year: 2025,
   },
   {
     title: 'Question Answering with Transformers',
@@ -67,12 +69,28 @@ export const projects: Project[] = [
     demoUrl: 'https://huggingface.co/spaces/JavierGuio/QA_Demo',
     thumbnail: '/thumbnails/question-answering.svg',
     tags: ['DistilBERT', 'Question Answering', 'SQuAD', 'Extractive NLP'],
-    year: new Date().getFullYear(),
+    year: 2025,
   },
-
 ]
 
-
-
-
-
+export const moreProjects: Project[] = [
+  {
+    title: 'Mateo Escape Room',
+    description:
+      'A 3D escape room you play in the browser, made to walk through and adjust the room before building it. Original concept by Mateo.',
+    codeUrl: 'https://github.com/javierguioc/mateos-forest',
+    demoUrl: 'https://javierguioc.github.io/mateos-forest/',
+    tags: ['Three.js', 'JavaScript', '3D'],
+    year: 2026,
+  },
+  {
+    title: 'ShopSync',
+    description:
+      'A shopping cart with hexagonal architecture: business logic, infrastructure and adapters kept apart, with the session on the server.',
+    codeUrl: 'https://github.com/javierguioc/shopSync',
+    demoUrl: 'https://youtu.be/tOBf70z6a0U',
+    demoLabel: 'Video',
+    tags: ['TypeScript', 'Next.js', 'Node.js', 'Hexagonal architecture'],
+    year: 2024,
+  },
+]

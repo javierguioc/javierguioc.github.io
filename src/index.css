@@ -2,26 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global base styles */
-html, body, #root {
-  height: 100%;
-}
-
 body {
   @apply bg-neutral-950 antialiased selection:bg-emerald-400/20 selection:text-emerald-200;
 }
 
-/* Smooth scrolling for anchor links */
-html {
-  scroll-behavior: smooth;
+:focus-visible {
+  @apply rounded-md outline outline-2 outline-offset-2 outline-emerald-400;
 }
 
-/* Prose defaults for content blocks */
-.prose {
-  @apply text-neutral-300;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
-
-/* Reveal on scroll */
-.no-js .reveal { opacity: 1; transform: none; }
-.reveal { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
-.reveal.in-view { opacity: 1; transform: none; }
