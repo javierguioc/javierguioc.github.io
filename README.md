@@ -13,6 +13,6 @@ npm run build    # types, build and prerendered HTML in dist/
 
 | To change | Edit |
 | --- | --- |
-| Jobs | `src/data/experience.ts` |
+| Jobs and studies | `src/data/experience.ts` |
 | Projects | `src/data/projects.ts` |
 | Everything else | `src/App.tsx` |

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import AnimatedBackground from './components/AnimatedBackground'
 import ProjectCard from './components/ProjectCard'
-import { experience } from './data/experience'
+import { education, experience } from './data/experience'
 import { aiLab, moreProjects } from './data/projects'
 
 const LINKS = {
@@ -59,8 +59,8 @@ const WORK = [
 ]
 
 const SKILLS = [
-  ['Product', ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Three.js']],
-  ['Backend and cloud', ['Node.js', 'PostgreSQL', 'AWS Amplify', 'Docker', 'GitHub Actions']],
+  ['Product', ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Three.js']],
+  ['Backend and cloud', ['Node.js', 'PostgreSQL', 'AWS', 'Azure', 'Docker', 'GitHub Actions']],
   ['AI', ['Amazon Bedrock', 'LLM agents', 'Embeddings', 'AI evaluation', 'Hugging Face', 'Python']],
   ['Quality', ['Vitest', 'Playwright', 'Clean and hexagonal architecture', 'Row-level security']],
 ] as const
@@ -164,8 +164,8 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="experience" title="Experience">
-          <ol className="space-y-8">
+        <Section id="experience" title="Experience" lead="Building software since 2019, mostly for retail and e-commerce in Latin America.">
+          <ol className="space-y-10">
             {experience.map((job) => (
               <li key={job.company + job.period} className="grid gap-1 md:grid-cols-[13rem_1fr] md:gap-6">
                 <p className="text-sm text-neutral-400 md:pt-1">{job.period}</p>
@@ -173,8 +173,8 @@ export default function App() {
                   <h3 className="text-lg font-semibold">
                     {job.role} · <span className="text-emerald-400">{job.company}</span>
                   </h3>
-                  {job.place && <p className="text-sm text-neutral-400">{job.place}</p>}
-                  <ul className="mt-2 max-w-3xl space-y-1 text-neutral-300">
+                  <p className="text-sm text-neutral-400">{job.place}</p>
+                  <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5 text-neutral-300 marker:text-emerald-500">
                     {job.points.map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -183,7 +183,18 @@ export default function App() {
               </li>
             ))}
           </ol>
-          <dl className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <h3 className="mb-6 mt-14 text-xl font-semibold">Education</h3>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {education.map((e) => (
+              <li key={e.title}>
+                <p className="font-semibold">{e.title}</p>
+                <p className="text-neutral-300">{e.place}</p>
+                <p className="text-sm text-neutral-400">{e.period}</p>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mb-6 mt-14 text-xl font-semibold">What I work with</h3>
+          <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SKILLS.map(([area, names]) => (
               <div key={area}>
                 <dt className="font-semibold">{area}</dt>
