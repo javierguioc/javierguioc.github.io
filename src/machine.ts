@@ -1,7 +1,7 @@
 // What machines read, written from the same data as the page so the two never disagree:
 // the structured data (JSON-LD), llms.txt and the résumé that becomes the PDF.
 import { education, experience } from './data/experience.ts'
-import { LINKS, SITE, closer, method, profile, proof, skills } from './data/profile.ts'
+import { LINKS, SITE, closer, found, method, profile, proof, skills } from './data/profile.ts'
 import { aiLab, moreProjects } from './data/projects.ts'
 
 const current = experience[0]
@@ -90,6 +90,10 @@ How it was built:
 
 ${list(method.map(([title, text]) => `${title}. ${text}`))}
 
+What measuring found:
+
+${list(found.map(([before, after, story]) => `${before} → ${after}. ${story}`))}
+
 ## Other projects
 
 ${list([...aiLab, ...moreProjects].map((p) => `[${p.title}](${p.demoUrl}): ${p.description} [Code](${p.codeUrl})`))}
@@ -153,7 +157,7 @@ ${experience
 <li>${esc(closer.what)} Designed, built and launched for the AWS “Amplify Your Ideas” competition.</li>
 <li>An AI agent proposes, the user confirms, and the server validates every action.</li>
 <li>Category accuracy measured on a labelled set: from 83% to 100% after the fixes it led to, and 95% on sentences it had never seen.</li>
-<li>259 automated tests on every push. ${esc(closer.stack.join(', '))}.</li>
+<li>264 automated tests, 77 live browser checks. ${esc(closer.stack.join(', '))}.</li>
 </ul></article>
 <article><h3>Six language model demos on Hugging Face</h3>
 <p class="muted">2025 | ${link(LINKS.huggingface)}</p>

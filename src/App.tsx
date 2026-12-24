@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import LightNet from './components/LightNet'
 import ProposalDemo from './components/ProposalDemo'
 import { education, experience } from './data/experience'
-import { LINKS, closer, method, profile, proof, skills } from './data/profile'
+import { LINKS, closer, found, method, profile, proof, skills } from './data/profile'
 import { aiLab, moreProjects, type Project } from './data/projects'
 
 const NAV = [
@@ -67,7 +67,7 @@ export default function App() {
           <div className={`${wrap} relative isolate grid grid-cols-1 items-center gap-10 pb-12 pt-8 md:pt-14 lg:grid-cols-[1fr_27rem] lg:gap-14`}>
             <div className="quiet">
               <div className="flex items-center gap-4">
-                <img src="/javier.jpg" alt="Javier Guio" width={72} height={72} className="h-[72px] w-[72px] rounded-full object-cover" />
+                <img src="/javier-216.webp" alt="Javier Guio" width={72} height={72} className="h-[72px] w-[72px] rounded-full object-cover" />
                 <p className="leading-snug">
                   <span className="font-semibold">{profile.role}</span>
                   <br />
@@ -118,8 +118,29 @@ export default function App() {
               </dl>
             </div>
             <div className="flex items-start justify-center gap-4 self-center sm:gap-5">
-              <img src="/closer/today.jpg" alt="Closer’s main screen: a ring at 31% of the goal and how much closer today got you" width={390} height={780} loading="lazy" className="h-auto min-w-0 max-w-[15rem] flex-1 rounded-3xl border-4 border-line" />
-              <img src="/closer/insights.jpg" alt="Closer’s charts: spending by month and category" width={390} height={780} loading="lazy" className="mt-12 h-auto min-w-0 max-w-[15rem] flex-1 rounded-3xl border-4 border-line" />
+              <img src="/closer/today.webp" alt="Closer’s main screen: a ring at 31% of the goal and how much closer today got you" width={390} height={780} loading="lazy" className="h-auto min-w-0 max-w-[15rem] flex-1 rounded-3xl border-4 border-line" />
+              <img src="/closer/insights.webp" alt="Closer’s charts: the projection to the goal, with its 90% range" width={390} height={780} loading="lazy" className="mt-12 h-auto min-w-0 max-w-[15rem] flex-1 rounded-3xl border-4 border-line" />
+            </div>
+          </div>
+          <div className="mt-20 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_27rem] lg:gap-14">
+            <img src="/closer/desktop.webp" alt="Closer on a computer: the ring, the arrival date and what Alex pays every month, side by side" width={1280} height={800} loading="lazy" className="h-auto w-full rounded-xl border border-line" />
+            <div>
+              <h3 className="text-2xl font-bold tracking-tight">What measuring found</h3>
+              <p className="mt-2 text-ink-soft">The unit tests were green when each of these was broken.</p>
+              <ul className="mt-5">
+                {found.map(([before, after, story]) => (
+                  <li key={after} className="border-t border-line py-4">
+                    <p className="text-xl font-bold">
+                      <span className="text-ink-soft line-through decoration-1">{before}</span>
+                      <span className="sr-only"> before, </span>
+                      <span aria-hidden="true" className="px-2 text-ink-soft">→</span>
+                      <span className="text-mint">{after}</span>
+                      <span className="sr-only"> after</span>
+                    </p>
+                    <p className="mt-1 text-pretty leading-relaxed text-ink-soft">{story}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
           <h3 className="mt-16 text-2xl font-bold tracking-tight">How I built it</h3>

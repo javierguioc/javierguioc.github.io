@@ -33,9 +33,16 @@ export const closer = {
 
 export const proof: [value: string, label: string][] = [
   ['83% → 100%', 'of entries filed in the right category on a labelled set, after the fixes it led to. On sentences it had never seen, 95%.'],
-  ['259', 'automated tests on every push.'],
-  ['72 of 72', 'checks passed by a real browser on the live app, on a computer and a phone.'],
+  ['264', 'automated tests on every push.'],
+  ['77 of 77', 'checks passed by a real browser on the live app, on a computer and a phone.'],
   ['≈ $0.01', 'of AI per active user a month.'],
+]
+
+/** Bugs that only showed once something was measured on the live app. */
+export const found: [before: string, after: string, story: string][] = [
+  ['$1,750', '$17.50', 'The first live run read a receipt a hundred times too high. The instructions now spell out cents and thousands, and that same receipt is read again on every live check.'],
+  ['3 of 8', '40 of 40', 'Times the agent offered its Confirm button for the same sentence. The model was closing its JSON with the wrong bracket.'],
+  ['Silent', 'Heard', 'Logging by voice passed its unit tests and had never worked live: my own security header blocked the microphone. Now a recording is played to the live app on every check.'],
 ]
 
 export const method: [title: string, text: string][] = [
