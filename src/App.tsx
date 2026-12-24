@@ -146,19 +146,11 @@ export default function App() {
                     <p className="mt-1 text-sm text-ink-soft">{job.period}</p>
                     <p className="text-sm text-ink-soft">{job.place}</p>
                   </div>
-                  <div>
-                    <ul className="max-w-3xl list-disc space-y-2 pl-5 leading-relaxed marker:text-mint">
-                      {job.points.map((point) => (
-                        <li key={point} className="text-pretty">{point}</li>
-                      ))}
-                    </ul>
-                    {job.photo && (
-                      <figure className="mt-6 max-w-md">
-                        <img src={job.photo.src} alt={job.photo.alt} width={job.photo.width} height={job.photo.height} loading="lazy" className="h-auto w-full rounded-2xl" />
-                        <figcaption className="mt-2 text-sm text-ink-soft">{job.photo.caption}</figcaption>
-                      </figure>
-                    )}
-                  </div>
+                  <ul className="max-w-3xl list-disc space-y-2 pl-5 leading-relaxed marker:text-mint">
+                    {job.points.map((point) => (
+                      <li key={point} className="text-pretty">{point}</li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ol>
