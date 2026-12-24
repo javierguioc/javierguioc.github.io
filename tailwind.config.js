@@ -4,13 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        pine: { DEFAULT: '#0c2a20', light: '#1c4435' },
-        leaf: { DEFAULT: '#0b6b45', dark: '#08553a' },
-        mint: { DEFAULT: '#86e8bb', pale: '#dcefe4' },
-        paper: '#f2f5f2',
-        ink: { DEFAULT: '#10211a', soft: '#46574f' },
-        line: '#d3ddd6',
-        stop: { DEFAULT: '#a3361a', pale: '#fbe9e3' },
+        night: { DEFAULT: '#05120d', light: '#0b1f17' },
+        mint: '#86e8bb',
+        ink: { DEFAULT: '#eef6f1', soft: '#a9bdb3' },
+        line: '#22453a',
+        stop: { DEFAULT: '#ffab93', dark: '#3a1a12' },
       },
       fontFamily: {
         sans: ['"Schibsted Grotesk Variable"', 'system-ui', 'sans-serif'],

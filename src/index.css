@@ -3,19 +3,35 @@
 @tailwind utilities;
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
-  @apply bg-paper text-ink antialiased selection:bg-mint selection:text-pine;
+  @apply bg-night text-ink antialiased selection:bg-mint selection:text-night;
 }
 
 :focus-visible {
-  @apply rounded-md outline outline-2 outline-offset-2 outline-leaf;
+  @apply rounded-md outline outline-2 outline-offset-2 outline-mint;
 }
 
-.on-pine :focus-visible {
-  @apply outline-mint;
+/* Light coming from the side of the demo, under the net. */
+.glow {
+  background: radial-gradient(60rem 38rem at 78% 40%, #0f3a2a, transparent 70%);
+}
+
+/* Dims the net behind a text without a visible edge. */
+.quiet {
+  position: relative;
+}
+
+.quiet::before {
+  content: '';
+  position: absolute;
+  inset: -3rem -2rem;
+  z-index: -1;
+  background: #05120d;
+  opacity: 0.5;
+  filter: blur(2rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -33,6 +49,29 @@ body {
     from {
       opacity: 0;
       transform: translateX(-6px);
+    }
+  }
+
+  /* The box of the demo answers too: on a phone it covers most of the net. */
+  .flash-ok {
+    animation: flash-ok 1.4s ease-out;
+  }
+
+  .flash-no {
+    animation: flash-no 1.4s ease-out;
+  }
+
+  @keyframes flash-ok {
+    from {
+      border-color: #86e8bb;
+      box-shadow: 0 0 60px rgb(134 232 187 / 0.45);
+    }
+  }
+
+  @keyframes flash-no {
+    from {
+      border-color: #ff785a;
+      box-shadow: 0 0 60px rgb(255 120 90 / 0.45);
     }
   }
 }

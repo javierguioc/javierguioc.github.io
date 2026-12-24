@@ -19,6 +19,7 @@ npm run assets   # rewrites the résumé's PDF and the link preview's image (nee
 | Jobs and studies | `src/data/experience.ts` |
 | Projects | `src/data/projects.ts` |
 | The demo and its rules | `src/components/ProposalDemo.tsx`, `src/lib/proposal.ts` |
+| The net of lights | `src/components/LightNet.tsx` |
 | Layout | `src/App.tsx` |
 
 The page, the résumé, `llms.txt` and the structured data are written from the same files in `src/data`,

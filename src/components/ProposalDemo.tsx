@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { START, apply, check, money, propose, type Accounts, type Proposal } from '../lib/proposal'
+import { signalNet } from '../lib/signal'
 
 const EXAMPLES = ['lunch 14 and uber 9 on my card', 'move 200 from checking to savings', 'move 5,000 from checking to savings']
 
@@ -32,12 +33,23 @@ export default function ProposalDemo() {
   // Restarts the checks' animation on every new proposal.
   const [run, setRun] = useState(0)
 
+  const card = useRef<HTMLDivElement>(null)
+  const [flash, setFlash] = useState('')
+
+  function show(ok: boolean) {
+    setFlash(ok ? 'flash-ok' : 'flash-no')
+    if (card.current) signalNet(ok, card.current.getBoundingClientRect())
+  }
+
   const checks = proposal ? check(proposal, accounts) : []
   const refused = checks.some((c) => !c.ok)
 
   function ask(sentence: string) {
     setText(sentence)
-    setProposal(propose(sentence))
+    const next = propose(sentence)
+    setProposal(next)
+    setFlash('')
+    if (next && check(next, accounts).some((c) => !c.ok)) show(false)
     setDone(false)
     setRun((n) => n + 1)
   }
@@ -51,10 +63,11 @@ export default function ProposalDemo() {
     if (!proposal || refused || done) return
     setAccounts(apply(proposal, accounts))
     setDone(true)
+    show(true)
   }
 
   return (
-    <div className="rounded-2xl bg-white p-5 text-ink sm:p-6">
+    <div ref={card} onAnimationEnd={(e) => e.target === e.currentTarget && setFlash('')} className={`rounded-2xl border border-line bg-night-light/95 p-5 sm:p-6 ${flash}`}>
       <h2 className="text-lg font-bold">The AI proposes, the code decides</h2>
       <p className="text-sm text-ink-soft">The rule behind Closer. Try to get past it.</p>
 
@@ -66,15 +79,15 @@ export default function ProposalDemo() {
           onChange={(e) => setText(e.target.value)}
           autoComplete="off"
           maxLength={90}
-          className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-paper px-3 text-base"
+          className="min-h-11 w-full min-w-0 rounded-lg border border-line bg-night px-3 text-base"
         />
-        <button type="submit" className="min-h-11 shrink-0 rounded-lg border border-leaf px-4 text-sm font-semibold text-leaf transition-colors hover:bg-mint-pale">
+        <button type="submit" className="min-h-11 shrink-0 rounded-lg border border-mint px-4 text-sm font-semibold text-mint transition-colors hover:bg-mint hover:text-night">
           Propose
         </button>
       </form>
       <div className="mt-2 flex flex-wrap gap-x-4 text-sm">
         {([['Two expenses', 0], ['A transfer', 1], ['Too much money', 2]] as const).map(([label, i]) => (
-          <button key={label} type="button" onClick={() => ask(EXAMPLES[i])} className="min-h-9 text-leaf underline underline-offset-4 hover:text-leaf-dark">
+          <button key={label} type="button" onClick={() => ask(EXAMPLES[i])} className="min-h-9 text-mint underline underline-offset-4 hover:text-white">
             {label}
           </button>
         ))}
@@ -85,7 +98,7 @@ export default function ProposalDemo() {
           <p className="text-ink-soft">I can’t read that one. Try “coffee 4 and bus 2” or “send 50 to mom”.</p>
         ) : done ? (
           <>
-            <p className="text-lg font-bold text-leaf">Done.</p>
+            <p className="text-lg font-bold text-mint">Done.</p>
             <p className="mt-1 text-ink-soft">You confirmed it, so the balances below changed. Propose something else.</p>
           </>
         ) : (
@@ -94,16 +107,16 @@ export default function ProposalDemo() {
             <ul key={run} className="mt-3 space-y-1 text-sm">
               {checks.map((c, i) => (
                 <li key={c.text} className={`check flex gap-2 ${c.ok ? 'text-ink-soft' : 'font-semibold text-stop'}`} style={{ '--i': i + 1 } as React.CSSProperties}>
-                  <span aria-hidden className={c.ok ? 'text-leaf' : ''}>{c.ok ? '✓' : '✗'}</span>
+                  <span aria-hidden className={c.ok ? 'text-mint' : ''}>{c.ok ? '✓' : '✗'}</span>
                   <span className="sr-only">{c.ok ? 'Passed:' : 'Refused:'}</span>
                   {c.text}
                 </li>
               ))}
             </ul>
             {refused ? (
-              <p className="mt-4 rounded-lg bg-stop-pale px-3 py-2.5 text-sm font-semibold text-stop">The code said no. Nothing moved.</p>
+              <p className="mt-4 rounded-lg bg-stop-dark px-3 py-2.5 text-sm font-semibold text-stop">The code said no. Nothing moved.</p>
             ) : (
-              <button type="button" onClick={confirm} className="mt-4 min-h-11 rounded-lg bg-leaf px-5 text-sm font-semibold text-white transition-colors hover:bg-leaf-dark">
+              <button type="button" onClick={confirm} className="mt-4 min-h-11 rounded-lg bg-mint px-5 text-sm font-semibold text-night transition-colors hover:bg-white">
                 Confirm
               </button>
             )}
