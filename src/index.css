@@ -2,16 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  color-scheme: light;
+}
+
 body {
-  @apply bg-neutral-950 antialiased selection:bg-emerald-400/20 selection:text-emerald-200;
+  @apply bg-paper text-ink antialiased selection:bg-mint selection:text-pine;
 }
 
 :focus-visible {
-  @apply rounded-md outline outline-2 outline-offset-2 outline-emerald-400;
+  @apply rounded-md outline outline-2 outline-offset-2 outline-leaf;
+}
+
+.on-pine :focus-visible {
+  @apply outline-mint;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* The checks run one after the other: that order is what the demo is about. */
+  .check {
+    animation: check 0.25s ease-out both;
+    animation-delay: calc(var(--i) * 0.16s);
+  }
+
+  @keyframes check {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
   }
 }
