@@ -16,7 +16,10 @@ export const experience: Job[] = [
     company: 'Mercado Libre',
     period: 'Sep 2024 – Present',
     place: 'Medellín, Colombia · Hybrid',
-    points: ['Full-stack development with React, Node.js and the cloud.'],
+    points: [
+      'Work on the money transfers team at Mercado Pago, on the integrations needed for its banking license, together with several engineering teams.',
+      'Built a platform that manages relationships between users at massive scale, leading the team behind it.',
+    ],
   },
   {
     role: 'Senior Full Stack Software Developer',
