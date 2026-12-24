@@ -10,6 +10,7 @@ export type Job = {
   place: string
   /** What was built and what it changed, one line each. */
   points: string[]
+  photo?: { src: string; alt: string; caption: string; width: number; height: number }
 }
 
 export type Study = { title: string; place: string; period: string }
@@ -27,6 +28,13 @@ export const experience: Job[] = [
       'Work on the money transfers team at Mercado Pago, on the integrations needed for its banking license, together with several engineering teams.',
       'Built a platform that manages relationships between users at massive scale, leading the team behind it.',
     ],
+    photo: {
+      src: '/team.jpg',
+      alt: 'Four teammates in a blue neon room, smiling around a giant Mercado Pago payment terminal',
+      caption: 'With my team at Meli Celebra',
+      width: 1000,
+      height: 800,
+    },
   },
   {
     role: 'Senior Full Stack Software Developer',
