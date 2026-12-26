@@ -32,8 +32,8 @@ export const closer = {
 }
 
 export const proof: [value: string, label: string][] = [
-  ['83% → 100%', 'of entries filed in the right category on a labelled set, after the fixes it led to. On sentences it had never seen, 95%.'],
-  ['264', 'automated tests on every push.'],
+  ['83% → 98%', 'of entries filed in the right category on a labelled set, after the fixes it led to. On sentences it had never seen, 95%.'],
+  ['300+', 'automated tests on every push.'],
   ['77 of 77', 'checks passed by a real browser on the live app, on a computer and a phone.'],
   ['≈ $0.01', 'of AI per active user a month.'],
 ]
