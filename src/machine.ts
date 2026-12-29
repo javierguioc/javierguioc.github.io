@@ -1,6 +1,6 @@
 // What machines read, written from the same data as the page so the two never disagree:
 // the structured data (JSON-LD), llms.txt and the résumé that becomes the PDF.
-import { education, experience } from './data/experience.ts'
+import { education, experience, paper } from './data/experience.ts'
 import { LINKS, SITE, closer, found, method, profile, proof, skills } from './data/profile.ts'
 import { aiLab, moreProjects } from './data/projects.ts'
 
@@ -42,7 +42,7 @@ export function jsonLd(today: string): string {
       knowsLanguage: ['es', 'en'],
       knowsAbout: skills.flatMap(([, names]) => names),
       address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'CO' },
-      sameAs: [LINKS.linkedin, LINKS.github, LINKS.huggingface],
+      sameAs: [LINKS.linkedin, LINKS.github, LINKS.huggingface, LINKS.x, LINKS.youtube, LINKS.builder],
     },
     {
       '@type': 'SoftwareApplication',
@@ -53,6 +53,18 @@ export function jsonLd(today: string): string {
       operatingSystem: 'Web',
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
       author: { '@id': person },
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      headline: paper.title,
+      description: paper.what,
+      author: [{ '@id': person }, { '@type': 'Person', name: paper.authors[1] }],
+      datePublished: paper.published,
+      isPartOf: { '@type': 'Book', name: paper.series },
+      publisher: { '@type': 'Organization', name: paper.publisher },
+      pagination: paper.pages,
+      identifier: `doi:${paper.doi}`,
+      url: paper.url,
     },
     { '@type': 'SoftwareSourceCode', name: 'Closer', codeRepository: LINKS.closerCode, programmingLanguage: 'TypeScript', author: { '@id': person } },
   ]
@@ -106,6 +118,10 @@ ${list(skills.map(([area, names]) => `${area}: ${names.join(', ')}`))}
 
 ${list(education.map((e) => `${e.title}, ${e.place}, ${e.period}`))}
 
+## Published research
+
+- [${paper.title}](${paper.url}). ${paper.authors.join(' and ')}. ${paper.book}, ${paper.series}, pp. ${paper.pages}. ${paper.publisher}, ${paper.year}. ${paper.what}
+
 ## Languages
 
 - Spanish, native
@@ -123,11 +139,11 @@ export const resumeHtml = () => `<!doctype html>
 <meta charset="utf-8">
 <title>${profile.name} - ${profile.role} - Résumé</title>
 <style>
-  @page { size: A4; margin: 9mm 15mm; }
-  body { margin: 0; font: 9.3pt/1.34 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #10211a; }
+  @page { size: A4; margin: 8mm 14mm; }
+  body { margin: 0; font: 9.2pt/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #10211a; }
   h1 { margin: 0; font-size: 20pt; line-height: 1.1; }
-  h2 { margin: 7pt 0 2pt; padding-bottom: 2pt; border-bottom: 1pt solid #0b6b45; font-size: 12pt; color: #0b6b45; break-after: avoid; }
-  h3 { margin: 5pt 0 0; font-size: 10pt; break-after: avoid; }
+  h2 { margin: 5pt 0 2pt; padding-bottom: 2pt; border-bottom: 1pt solid #0b6b45; font-size: 12pt; color: #0b6b45; break-after: avoid; }
+  h3 { margin: 4pt 0 0; font-size: 10pt; break-after: avoid; }
   p { margin: 1pt 0; }
   ul { margin: 2pt 0 0; padding-left: 14pt; }
   li { margin: 0; }
@@ -167,6 +183,8 @@ ${skills.map(([area, names]) => `<p><strong>${esc(area)}:</strong> ${esc(names.j
 <p><strong>Languages:</strong> Spanish (native), English (B2)</p>
 <h2>Education</h2>
 ${education.map((e) => `<p><strong>${esc(e.title)}</strong>, ${esc(e.place)}, ${esc(e.period)}</p>`).join('\n')}
+<h2>Published research</h2>
+<p><strong>${esc(paper.title)}</strong>. ${esc(paper.publisher)}, ${paper.year}, ${esc(paper.book)}. ${link(paper.url)}</p>
 </body>
 </html>
 `

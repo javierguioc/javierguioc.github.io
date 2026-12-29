@@ -76,3 +76,18 @@ export const education: Study[] = [
   { title: 'Systems Engineering degree', place: 'Universidad de Pamplona', period: '2016 – 2021' },
   { title: 'English B2, Michigan English Test', place: 'University of Michigan', period: '2024' },
 ]
+
+/** Peer-reviewed work, as its publisher records it. */
+export const paper = {
+  title: 'Application of the Watershed Segmentation Method in the Separation and Identification of Individual Leaves in Potato Crops',
+  authors: ['Hernán Javier Guio Carrillo', 'Adriana Lucia Villamizar Fuentes'],
+  what: 'Computer vision for farmers: it separates each leaf in a picture of the crop, and a neural network looks for the ones with signs of pests.',
+  book: '2nd Latin American Congress on Automation and Robotics, 2019',
+  series: 'Advances in Automation and Robotics Research, Lecture Notes in Networks and Systems, vol. 112',
+  publisher: 'Springer',
+  published: '2020-01-30',
+  year: '2020',
+  pages: '172–184',
+  doi: '10.1007/978-3-030-40309-6_17',
+  url: 'https://doi.org/10.1007/978-3-030-40309-6_17',
+}

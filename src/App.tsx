@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import LightNet from './components/LightNet'
 import ProposalDemo from './components/ProposalDemo'
-import { education, experience } from './data/experience'
+import { education, experience, paper } from './data/experience'
 import { LINKS, closer, found, method, profile, proof, skills } from './data/profile'
 import { aiLab, moreProjects, type Project } from './data/projects'
 
@@ -198,6 +198,12 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
+                <h3 id="research" className="mt-10 scroll-mt-20 text-2xl font-bold tracking-tight">Published research</h3>
+                <p className="mt-5 text-pretty font-bold leading-snug">
+                  <Out href={paper.url} className="text-mint underline underline-offset-4 hover:text-white">{paper.title}</Out>
+                </p>
+                <p className="mt-2 text-pretty text-ink-soft">{paper.what}</p>
+                <p className="mt-2 text-sm text-ink-soft">{paper.publisher}, {paper.year}. {paper.book}. With {paper.authors[1]}.</p>
               </div>
             </div>
           </div>
@@ -233,7 +239,7 @@ export default function App() {
               <Out href={LINKS.github} className={secondary}>GitHub</Out>
               <Out href={LINKS.huggingface} className={secondary}>Hugging Face</Out>
             </div>
-            <p className="mt-14 text-sm text-ink-soft">© 2026 {profile.name}</p>
+            <p className="mt-14 text-sm text-ink-soft">© 2026 {profile.name} ({profile.fullName})</p>
           </div>
         </section>
       </main>
