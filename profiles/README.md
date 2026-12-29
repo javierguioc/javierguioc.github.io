@@ -26,11 +26,11 @@ Last reviewed: **2026-12-29**.
 | [GitHub](https://github.com/javierguioc) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ [Profile README](https://github.com/javierguioc/javierguioc), company and social links |
 | [Hugging Face](https://huggingface.co/JavierGuio) | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 Profile complete; the demos need work (below) |
 | [X](https://x.com/javierguioc) | ✅ | ✅ | ✅ | ✅ | – | ✅ |
-| [AWS Builder Center](https://builder.aws.com/community/@javierguiolabs) | 🟡 | ✅ | ✅ | ✅ | ✅ | 🟡 Still shows the full name |
+| [AWS Builder Center](https://builder.aws.com/community/@javierguiolabs) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Next
 
-- [ ] AWS Builder Center: change the display name to Javier Guio.
+- [x] AWS Builder Center: the display name is Javier Guio (2026-12-29).
 - [ ] Hugging Face: the free plan does not run the six demos at once, so some of them are asleep when a
       visitor arrives. Keep the best ones awake, or join them in one.
 - [ ] Hugging Face: MultiNER Studio, Text Generation Studio and Question Answering declare old versions of
@@ -51,4 +51,4 @@ A new job, title, photo or project:
 
 | Date | What changed |
 | --- | --- |
-| 2026-12-29 | One name on almost every profile. The paper, on five of the six. Hugging Face: photo, bio and links. GitHub: company, and six old repositories archived. |
+| 2026-12-29 | One name on every profile. The paper, on five of the six. Hugging Face: photo, bio and links. GitHub: company, and six old repositories archived. |
