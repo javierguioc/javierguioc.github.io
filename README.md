@@ -21,6 +21,7 @@ npm run assets   # rewrites the résumé's PDF and the link preview's image (nee
 | The demo and its rules | `src/components/ProposalDemo.tsx`, `src/lib/proposal.ts` |
 | The net of lights | `src/components/LightNet.tsx` |
 | Layout | `src/App.tsx` |
+| My other profiles, and what each one still needs | [`profiles/`](profiles) |
 
 The page, the résumé, `llms.txt` and the structured data are written from the same files in `src/data`,
 so they always say the same. After changing them, run `npm run assets` and commit the new PDF.
