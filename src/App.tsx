@@ -34,7 +34,7 @@ function ProjectItem({ project }: { project: Project }) {
       <h3 className="font-bold">{project.title}</h3>
       <p className="mt-1 text-pretty text-ink-soft">{project.description}</p>
       <p className="mt-1 flex gap-5 text-sm sm:mt-2">
-        <Out href={project.demoUrl} className={textLink} label={`${project.demoLabel ?? 'Demo'}: ${project.title}`}>{project.demoLabel ?? 'Demo'}</Out>
+        {project.demoUrl && <Out href={project.demoUrl} className={textLink} label={`Demo: ${project.title}`}>Demo</Out>}
         <Out href={project.codeUrl} className={textLink} label={`Code: ${project.title}`}>Code</Out>
       </p>
     </li>

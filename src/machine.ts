@@ -42,7 +42,7 @@ export function jsonLd(today: string): string {
       knowsLanguage: ['es', 'en'],
       knowsAbout: skills.flatMap(([, names]) => names),
       address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'CO' },
-      sameAs: [LINKS.linkedin, LINKS.github, LINKS.huggingface, LINKS.x, LINKS.youtube, LINKS.builder],
+      sameAs: [LINKS.linkedin, LINKS.github, LINKS.huggingface, LINKS.x, LINKS.builder],
     },
     {
       '@type': 'SoftwareApplication',
@@ -108,7 +108,7 @@ ${list(found.map(([before, after, story]) => `${before} → ${after}. ${story}`)
 
 ## Other projects
 
-${list([...aiLab, ...moreProjects].map((p) => `[${p.title}](${p.demoUrl}): ${p.description} [Code](${p.codeUrl})`))}
+${list([...aiLab, ...moreProjects].map((p) => `[${p.title}](${p.demoUrl ?? p.codeUrl}): ${p.description} [Code](${p.codeUrl})`))}
 
 ## Skills
 

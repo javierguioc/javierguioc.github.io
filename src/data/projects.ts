@@ -2,9 +2,7 @@ export type Project = {
   title: string
   description: string
   codeUrl: string
-  demoUrl: string
-  /** «Demo» when absent. */
-  demoLabel?: string
+  demoUrl?: string
 }
 
 const space = (name: string) => ({
@@ -32,7 +30,5 @@ export const moreProjects: Project[] = [
     title: 'ShopSync',
     description: 'A shopping cart with hexagonal architecture: business logic, infrastructure and adapters kept apart. Next.js and Node.js.',
     codeUrl: 'https://github.com/javierguioc/shopSync',
-    demoUrl: 'https://youtu.be/tOBf70z6a0U',
-    demoLabel: 'Video',
   },
 ]

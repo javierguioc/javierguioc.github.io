@@ -5,7 +5,6 @@ export const LINKS = {
   github: 'https://github.com/javierguioc',
   huggingface: 'https://huggingface.co/JavierGuio',
   x: 'https://x.com/javierguioc',
-  youtube: 'https://www.youtube.com/@Javierguioc',
   builder: 'https://builder.aws.com/community/@javierguiolabs',
   email: 'mailto:hernan.guioc@gmail.com',
   resume: '/Javier-Guio-Resume.pdf',
