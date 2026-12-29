@@ -35,7 +35,7 @@ Last reviewed: **2026-12-29**.
       visitor arrives. Keep the best ones awake, or join them in one.
 - [ ] Hugging Face: MultiNER Studio, Text Generation Studio and Question Answering declare old versions of
       Gradio; update them.
-- [ ] Google: check that the portfolio is indexed.
+- [x] Google: the portfolio is indexed (2026-12-29).
 
 ## When something changes
 
