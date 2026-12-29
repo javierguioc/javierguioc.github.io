@@ -184,7 +184,7 @@ ${skills.map(([area, names]) => `<p><strong>${esc(area)}:</strong> ${esc(names.j
 <h2>Education</h2>
 ${education.map((e) => `<p><strong>${esc(e.title)}</strong>, ${esc(e.place)}, ${esc(e.period)}</p>`).join('\n')}
 <h2>Published research</h2>
-<p><strong>${esc(paper.title)}</strong>. ${esc(paper.publisher)}, ${paper.year}, ${esc(paper.book)}. ${link(paper.url)}</p>
+<p><strong>${esc(paper.title)}</strong>. ${esc(paper.publisher)}, ${paper.year}. ${link(paper.url)}</p>
 </body>
 </html>
 `

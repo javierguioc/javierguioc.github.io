@@ -77,7 +77,7 @@ export const education: Study[] = [
   { title: 'English B2, Michigan English Test', place: 'University of Michigan', period: '2024' },
 ]
 
-/** Peer-reviewed work, as its publisher records it. */
+/** The paper, as its publisher records it. */
 export const paper = {
   title: 'Application of the Watershed Segmentation Method in the Separation and Identification of Individual Leaves in Potato Crops',
   authors: ['Hernán Javier Guio Carrillo', 'Adriana Lucia Villamizar Fuentes'],
