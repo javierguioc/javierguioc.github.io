@@ -19,6 +19,7 @@ npm run assets   # rewrites the résumé's PDF and the link preview's image (nee
 | Jobs and studies | `src/data/experience.ts` |
 | Projects | `src/data/projects.ts` |
 | The demo and its rules | `src/components/ProposalDemo.tsx`, `src/lib/proposal.ts` |
+| The three small demos of my own apps | `src/components/PersonalDemos.tsx`, `src/lib/personal.ts` |
 | The net of lights | `src/components/LightNet.tsx` |
 | Layout | `src/App.tsx` |
 | My other profiles, and what each one still needs | [`profiles/`](profiles) |

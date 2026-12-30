@@ -5,19 +5,48 @@ export type Project = {
   demoUrl?: string
 }
 
-const space = (name: string) => ({
-  demoUrl: `https://huggingface.co/spaces/JavierGuio/${name}`,
-  codeUrl: `https://huggingface.co/spaces/JavierGuio/${name}/tree/main`,
-})
+/** The apps of my own life. Their code is private, so there is no link to it. */
+export type PersonalApp = { title: 'Wallet' | 'Jarvis' | 'Fitness'; what: string; learned: string; stack: string[] }
 
-export const aiLab: Project[] = [
-  { title: 'Attention Explorer', description: 'See which words a transformer looks at, layer by layer and head by head, inside DistilGPT-2.', ...space('attention-explorer') },
-  { title: 'MultiNER Studio', description: 'Finds people, places and companies in several languages with XLM-RoBERTa, and compares models.', ...space('MultiNER') },
-  { title: 'Emotion Classifier', description: 'Reads the emotion in a sentence with a fine-tuned model.', ...space('emotion_classifier_dashboard') },
-  { title: 'Text Generation Studio', description: 'Shows how greedy, beam and nucleus sampling change what the same model writes.', ...space('textGenerationStudio') },
-  { title: 'Summarizer Hub', description: 'Puts TF-IDF, DistilBART, BART and T5 summaries of the same text side by side.', ...space('sumarizationHub') },
-  { title: 'Question Answering', description: 'Finds the answer inside a text with DistilBERT, highlights it and says how sure it is.', ...space('QA_Demo') },
+export const personalApps: PersonalApp[] = [
+  {
+    title: 'Wallet',
+    what: 'My personal finances: accounts, budgets, and how much I can really spend before payday.',
+    learned:
+      'I wrote the first version by hand in 2023, to practice hexagonal architecture, domain-driven design and acceptance tests. Since 2026 I grow it with AI coding agents, and that taught me to direct them on code I know well.',
+    stack: ['TypeScript', 'Node.js', 'React', 'SQLite', 'LangGraph', 'Docker'],
+  },
+  {
+    title: 'Jarvis',
+    what: 'My assistant, by chat and by voice: it remembers, runs errands, and asks before anything that matters.',
+    learned:
+      'How to keep an AI agent safe: each specialist sees only its own data, each tool has a permission level, and text from outside never gives orders. And not to depend on one AI: any model can be swapped in the configuration.',
+    stack: ['Python', 'SQLite', 'MCP', 'React', 'React Native', 'Docker'],
+  },
+  {
+    title: 'Fitness',
+    what: 'My workouts, nutrition and sleep, with an AI coach that knows my history.',
+    learned:
+      'What I study in my master’s, on data I produce: it predicts strength with gradient boosting, and with something simpler while there is little data. Also, how to never lose a set when the gym has no signal.',
+    stack: ['Python', 'FastAPI', 'scikit-learn', 'React', 'TypeScript', 'Apple Health'],
+  },
 ]
+
+/** Six experiments with language models, in one app. */
+export const nlpLab = {
+  title: 'NLP Lab',
+  description: 'Six interactive experiments that show how language models work, in one app on Hugging Face.',
+  demoUrl: 'https://huggingface.co/spaces/JavierGuio/nlp-lab',
+  codeUrl: 'https://huggingface.co/spaces/JavierGuio/nlp-lab/tree/main',
+  experiments: [
+    ['Attention', 'Which words a transformer looks at, layer by layer and head by head, inside DistilGPT-2.'],
+    ['Emotions', 'Reads the emotion in a sentence twice, to show what adjusting a model is worth.'],
+    ['Names', 'Finds people, places and companies with a model that learned in English and one that knows ten languages.'],
+    ['Writing', 'How greedy, beam, top-k and nucleus sampling change what the same model writes.'],
+    ['Summaries', 'Puts sentences picked with TF-IDF next to a summary written by DistilBART, BART or T5.'],
+    ['Questions', 'Finds the answer inside a text with DistilBERT, highlights it and says how sure it is.'],
+  ] as [string, string][],
+}
 
 export const moreProjects: Project[] = [
   {

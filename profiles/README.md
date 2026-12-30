@@ -24,17 +24,15 @@ Last reviewed: **2026-12-29**.
 | [Portfolio](https://javierguioc.github.io) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ Résumé in [one page](https://javierguioc.github.io/Javier-Guio-Resume.pdf) |
 | [LinkedIn](https://www.linkedin.com/in/javier-guio/) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ In English and Spanish |
 | [GitHub](https://github.com/javierguioc) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ [Profile README](https://github.com/javierguioc/javierguioc), company and social links |
-| [Hugging Face](https://huggingface.co/JavierGuio) | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 Profile complete; the demos need work (below) |
+| [Hugging Face](https://huggingface.co/JavierGuio) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ Six experiments in one app, [NLP Lab](https://huggingface.co/spaces/JavierGuio/nlp-lab) |
 | [X](https://x.com/javierguioc) | ✅ | ✅ | ✅ | ✅ | – | ✅ |
 | [AWS Builder Center](https://builder.aws.com/community/@javierguiolabs) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Next
 
 - [x] AWS Builder Center: the display name is Javier Guio (2026-12-29).
-- [ ] Hugging Face: the free plan does not run the six demos at once, so some of them are asleep when a
-      visitor arrives. Keep the best ones awake, or join them in one.
-- [ ] Hugging Face: MultiNER Studio, Text Generation Studio and Question Answering declare old versions of
-      Gradio; update them.
+- [x] Hugging Face: the six demos are now one, [NLP Lab](https://huggingface.co/spaces/JavierGuio/nlp-lab),
+      with current versions of Gradio and Transformers (2026-12-29).
 - [x] Google: the portfolio is indexed (2026-12-29).
 
 ## When something changes
@@ -51,4 +49,4 @@ A new job, title, photo or project:
 
 | Date | What changed |
 | --- | --- |
-| 2026-12-29 | One name on every profile. The paper, on five of the six. Hugging Face: photo, bio and links. GitHub: company, and six old repositories archived. |
+| 2026-12-29 | One name on every profile. The paper, on five of the six. Hugging Face: photo, bio and links. GitHub: company, and six old repositories archived. The six demos joined in NLP Lab. Portfolio: Wallet, Jarvis and Fitness, with a small demo of each. |

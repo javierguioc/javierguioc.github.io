@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
 import LightNet from './components/LightNet'
+import { FitnessDemo, JarvisDemo, WalletDemo } from './components/PersonalDemos'
 import ProposalDemo from './components/ProposalDemo'
 import { education, experience, paper } from './data/experience'
 import { LINKS, closer, found, method, profile, proof, skills } from './data/profile'
-import { aiLab, moreProjects, type Project } from './data/projects'
+import { moreProjects, nlpLab, personalApps, type Project } from './data/projects'
 
 const NAV = [
   ['#closer', 'Closer'],
@@ -11,6 +12,8 @@ const NAV = [
   ['#projects', 'Projects'],
   ['#contact', 'Contact'],
 ]
+
+const DEMOS = { Wallet: WalletDemo, Jarvis: JarvisDemo, Fitness: FitnessDemo }
 
 const button = 'inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-colors'
 const primary = `${button} bg-mint text-night hover:bg-white`
@@ -210,13 +213,40 @@ export default function App() {
         </section>
 
         <section id="projects" className={`${wrap} scroll-mt-16 py-16 md:py-24`}>
-          <h2 className="text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">Language models, taken apart</h2>
-          <p className="mt-3 max-w-2xl text-ink-soft">Six interactive demos on Hugging Face. They sleep when nobody uses them, so the first visit can take a minute.</p>
-          <ul className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-            {aiLab.map((p) => (
-              <ProjectItem key={p.title} project={p} />
-            ))}
+          <h2 className="text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">Apps I built for my own life</h2>
+          <p className="mt-3 max-w-2xl text-pretty text-ink-soft">
+            They run on my own server and hold my real data, so their code is private. Here you can try one rule of each, with invented data.
+          </p>
+          <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+            {personalApps.map((app) => {
+              const Demo = DEMOS[app.title]
+              return (
+                <li key={app.title}>
+                  <Demo />
+                  <h3 className="mt-5 text-2xl font-bold tracking-tight">{app.title}</h3>
+                  <p className="mt-1 text-pretty font-medium leading-snug">{app.what}</p>
+                  <h4 className="mt-4 font-bold">What I learned</h4>
+                  <p className="mt-1 text-pretty leading-relaxed text-ink-soft">{app.learned}</p>
+                  <p className="mt-4 text-sm text-ink-soft">{app.stack.join(', ')}</p>
+                </li>
+              )
+            })}
           </ul>
+
+          <h2 className="mt-20 text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">Language models, taken apart</h2>
+          <p className="mt-3 max-w-2xl text-pretty text-ink-soft">{nlpLab.description} It sleeps when nobody uses it, so the first visit can take a few minutes.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Out href={nlpLab.demoUrl} className={primary}>Open the lab</Out>
+            <Out href={nlpLab.codeUrl} className={secondary}>Code</Out>
+          </div>
+          <dl className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {nlpLab.experiments.map(([name, what]) => (
+              <div key={name} className="border-t border-line pt-4">
+                <dt className="font-bold">{name}</dt>
+                <dd className="mt-1 text-pretty text-ink-soft">{what}</dd>
+              </div>
+            ))}
+          </dl>
           <h2 className="mt-16 text-2xl font-bold tracking-tight">Also built</h2>
           <ul className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2">
             {moreProjects.map((p) => (

@@ -2,7 +2,7 @@
 // the structured data (JSON-LD), llms.txt and the résumé that becomes the PDF.
 import { education, experience, paper } from './data/experience.ts'
 import { LINKS, SITE, closer, found, method, profile, proof, skills } from './data/profile.ts'
-import { aiLab, moreProjects } from './data/projects.ts'
+import { moreProjects, nlpLab, personalApps } from './data/projects.ts'
 
 const current = experience[0]
 
@@ -106,9 +106,17 @@ What measuring found:
 
 ${list(found.map(([before, after, story]) => `${before} → ${after}. ${story}`))}
 
+## Apps built for his own life
+
+Their code is private: they hold real data. The page has a small demo of each, with invented data.
+
+${personalApps.map((app) => `### ${app.title}\n\n${app.what}\n\nWhat he learned: ${app.learned}\n\nBuilt with ${app.stack.join(', ')}.`).join('\n\n')}
+
 ## Other projects
 
-${list([...aiLab, ...moreProjects].map((p) => `[${p.title}](${p.demoUrl ?? p.codeUrl}): ${p.description} [Code](${p.codeUrl})`))}
+- [${nlpLab.title}](${nlpLab.demoUrl}): ${nlpLab.description} [Code](${nlpLab.codeUrl})
+${nlpLab.experiments.map(([name, what]) => `  - ${name}: ${what}`).join('\n')}
+${list(moreProjects.map((p) => `[${p.title}](${p.demoUrl ?? p.codeUrl}): ${p.description} [Code](${p.codeUrl})`))}
 
 ## Skills
 
@@ -175,9 +183,11 @@ ${experience
 <li>Category accuracy measured on a labelled set: from 83% to 98% after the fixes it led to, and 95% on sentences it had never seen.</li>
 <li>400+ automated tests, 134 live browser checks. ${esc(closer.stack.join(', '))}.</li>
 </ul></article>
-<article><h3>Six language model demos on Hugging Face</h3>
-<p class="muted">2025 | ${link(LINKS.huggingface)}</p>
-<ul><li>${esc(aiLab.map((p) => p.title).join(', '))}. Built with Python and Transformers.</li></ul></article>
+<article><h3>Other projects</h3>
+<ul>
+<li>Jarvis, Wallet and Fitness, the apps of my own life: an AI assistant with a permission level for every tool, a finance app and a training app. Python, TypeScript, React, SQLite.</li>
+<li>NLP Lab, six language model experiments with Transformers: ${link(nlpLab.demoUrl)}</li>
+</ul></article>
 <h2>Skills</h2>
 ${skills.map(([area, names]) => `<p><strong>${esc(area)}:</strong> ${esc(names.join(', '))}</p>`).join('\n')}
 <p><strong>Languages:</strong> Spanish (native), English (B2)</p>
