@@ -181,7 +181,7 @@ ${experience
 <li>${esc(closer.what)} Designed, built and launched for the AWS “Amplify Your Ideas” competition.</li>
 <li>An AI agent proposes, the user confirms, and the server validates every action.</li>
 <li>Category accuracy measured on a labelled set: from 83% to 98% after the fixes it led to, and 95% on sentences it had never seen.</li>
-<li>400+ automated tests, 134 live browser checks. ${esc(closer.stack.join(', '))}.</li>
+<li>400+ automated tests, 142 live browser checks. ${esc(closer.stack.join(', '))}.</li>
 </ul></article>
 <article><h3>Other projects</h3>
 <ul>
