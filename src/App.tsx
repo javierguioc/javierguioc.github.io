@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import LightNet from './components/LightNet'
 import { FitnessDemo, JarvisDemo, WalletDemo } from './components/PersonalDemos'
+import Phone from './components/Phone'
 import ProposalDemo from './components/ProposalDemo'
 import { education, experience, paper } from './data/experience'
 import { LINKS, closer, found, method, profile, proof, skills } from './data/profile'
-import { moreProjects, nlpLab, personalApps, type Project } from './data/projects'
+import { moreProjects, nlpLab, onPhones, personalApps, type Project } from './data/projects'
 
 const NAV = [
   ['#closer', 'Closer'],
@@ -99,6 +100,34 @@ export default function App() {
           </div>
         </section>
 
+        <section id="apps" className="scroll-mt-16 overflow-hidden border-b border-line pt-16 md:pt-20">
+          <div className={wrap}>
+            <h2 className="text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">Five apps I built</h2>
+            <p className="mt-3 text-ink-soft">Mockups, with invented data. Pick one to read about it.</p>
+          </div>
+          {/* On a phone the row is swiped, and Closer comes first. */}
+          <ul className="fan mx-auto flex max-w-7xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-14 pt-8 lg:items-end lg:justify-center lg:gap-7 lg:overflow-visible lg:pb-16 lg:pt-10">
+            {onPhones.map((app, i) => {
+              const turn = i - 2
+              return (
+                <li
+                  key={app.name}
+                  style={{ '--turn': turn } as CSSProperties}
+                  className={`w-[13.5rem] shrink-0 snap-center lg:w-auto lg:min-w-0 lg:shrink ${turn === 0 ? 'order-first lg:order-none lg:flex-[1.22]' : 'lg:flex-1'}`}
+                >
+                  <a href={app.href} className="group block">
+                    <Phone src={app.image} alt={app.alt} light={app.light} />
+                    <span className="relative mt-6 block text-center">
+                      <span className="block text-lg font-bold group-hover:text-mint">{app.name}</span>
+                      <span className="block text-sm text-ink-soft">{app.what}</span>
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+
         <section id="closer" className={`${wrap} scroll-mt-16 py-16 md:py-24`}>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_27rem] lg:gap-14">
             <div>
@@ -121,8 +150,8 @@ export default function App() {
               </dl>
             </div>
             <div className="flex items-start justify-center gap-4 self-center sm:gap-5">
-              <img src="/closer/today.webp" alt="Closer’s main screen: a ring at 31% of the goal and how much closer today got you" width={390} height={780} loading="lazy" className="h-auto min-w-0 max-w-[15rem] flex-1 rounded-3xl border-4 border-line" />
-              <img src="/closer/insights.webp" alt="Closer’s charts: the projection to the goal, with its 90% range" width={390} height={780} loading="lazy" className="mt-12 h-auto min-w-0 max-w-[15rem] flex-1 rounded-3xl border-4 border-line" />
+              <Phone src="/phones/closer.webp" alt="Closer’s main screen: a ring at 31% of the goal and how much closer today got you" className="min-w-0 max-w-[15rem] flex-1" />
+              <Phone src="/phones/closer-insights.webp" alt="Closer’s charts: the projection to the goal, with its 90% range" className="mt-12 min-w-0 max-w-[15rem] flex-1" />
             </div>
           </div>
           <div className="mt-20 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_27rem] lg:gap-14">
@@ -221,7 +250,7 @@ export default function App() {
             {personalApps.map((app) => {
               const Demo = DEMOS[app.title]
               return (
-                <li key={app.title}>
+                <li key={app.title} id={app.title.toLowerCase()} className="scroll-mt-24">
                   <Demo />
                   <h3 className="mt-5 text-2xl font-bold tracking-tight">{app.title}</h3>
                   <p className="mt-1 text-pretty font-medium leading-snug">{app.what}</p>
@@ -233,7 +262,7 @@ export default function App() {
             })}
           </ul>
 
-          <h2 className="mt-20 text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">Language models, taken apart</h2>
+          <h2 id="nlp-lab" className="mt-20 scroll-mt-24 text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">Language models, taken apart</h2>
           <p className="mt-3 max-w-2xl text-pretty text-ink-soft">{nlpLab.description} It sleeps when nobody uses it, so the first visit can take a few minutes.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Out href={nlpLab.demoUrl} className={primary}>Open the lab</Out>

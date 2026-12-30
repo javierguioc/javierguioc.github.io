@@ -1,47 +1,28 @@
 import { useState } from 'react'
-import { BALANCE, BILLS, ERRANDS, LEVELS, PAYDAY_IN, PLAN, gate, nextWeight, spendable } from '../lib/personal'
+import { ENTRIES, ERRANDS, LEVELS, PLAN, gate, nextWeight, owed } from '../lib/personal'
 
 const box = 'flex min-h-[23rem] flex-col rounded-2xl border border-line bg-night-light p-5'
 const small = 'min-h-11 rounded-lg border border-line px-4 text-sm font-semibold transition-colors hover:border-mint hover:text-mint'
-const dollars = (n: number) => `$${Math.abs(n).toLocaleString('en-US')}`
 
 export function WalletDemo() {
-  const [extra, setExtra] = useState(120)
-  const { left, perDay } = spendable(extra)
+  const [on, setOn] = useState([true, false, false, false])
+  const balance = owed(ENTRIES.filter((_, i) => on[i]))
   return (
     <div className={box}>
-      <p className="text-sm text-ink-soft">Free until payday, in {PAYDAY_IN} days</p>
-      <p className={`text-4xl font-extrabold tracking-tight ${left < 0 ? 'text-stop' : 'text-mint'}`}>
-        {left < 0 && '−'}
-        {dollars(left)}
+      <p className="text-sm text-ink-soft">My account with Marta</p>
+      <p aria-live="polite" className="text-3xl font-extrabold tracking-tight">
+        {balance === 0 ? 'All settled' : balance > 0 ? `She owes me $${balance}` : `I owe her $${-balance}`}
       </p>
-      <p aria-live="polite" className={`mt-1 min-h-12 text-sm ${left < 0 ? 'font-semibold text-stop' : 'text-ink-soft'}`}>
-        {left < 0 ? `You would be ${dollars(left)} short for the bills.` : `That is ${dollars(perDay)} a day.`}
-      </p>
-      <label className="mt-3 block text-sm font-semibold">
-        If I spend {dollars(extra)} today
-        <input
-          type="range"
-          min={0}
-          max={1000}
-          step={10}
-          value={extra}
-          onChange={(e) => setExtra(Number(e.target.value))}
-          className="mt-1 h-11 w-full accent-mint"
-        />
-      </label>
-      <dl className="mt-auto space-y-1 border-t border-line pt-3 text-sm">
-        <div className="flex justify-between">
-          <dt>In my accounts</dt>
-          <dd className="font-semibold">{dollars(BALANCE)}</dd>
-        </div>
-        {BILLS.map(([name, amount]) => (
-          <div key={name} className="flex justify-between text-ink-soft">
-            <dt>{name}, still to pay</dt>
-            <dd>−{dollars(amount)}</dd>
-          </div>
+      <div role="group" aria-label="What happened" className="mt-4 grid gap-1.5">
+        {ENTRIES.map((entry, i) => (
+          <label key={entry.what} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line px-3 text-sm transition-colors has-[:checked]:border-mint">
+            <input type="checkbox" checked={on[i]} onChange={() => setOn(on.map((was, j) => (j === i ? !was : was)))} className="h-4 w-4 accent-mint" />
+            <span className="mr-auto">{entry.what}</span>
+            <span className="font-semibold">${entry.amount}</span>
+          </label>
         ))}
-      </dl>
+      </div>
+      <p className="mt-auto border-t border-line pt-3 text-sm text-ink-soft">What we share is split in half. A gift owes nothing.</p>
     </div>
   )
 }

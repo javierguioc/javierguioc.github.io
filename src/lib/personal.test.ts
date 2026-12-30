@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { BALANCE, BILLS, ERRANDS, billsTotal, gate, nextWeight, spendable } from './personal.ts'
+import { ENTRIES, ERRANDS, gate, nextWeight, owed } from './personal.ts'
 
-test('Wallet sets the bills aside before saying what can be spent', () => {
-  assert.equal(billsTotal, BILLS.reduce((sum, [, amount]) => sum + amount, 0))
-  assert.equal(spendable(0).left, BALANCE - billsTotal)
-  assert.equal(spendable(0).perDay, 94)
-  assert.deepEqual(spendable(900), { left: -47, perDay: 0 })
+test('Wallet halves what was shared, and a gift owes nothing', () => {
+  const [dinner, taxi, paidBack, gift] = ENTRIES
+  assert.equal(owed([]), 0)
+  assert.equal(owed([dinner]), 42)
+  assert.equal(owed([dinner, taxi]), 32)
+  assert.equal(owed([dinner, gift]), owed([dinner]))
+  assert.equal(owed([dinner, taxi, paidBack]), -8)
 })
 
 test('Jarvis only acts alone on what is mine', () => {

@@ -1,21 +1,20 @@
 // The rules behind the three small demos of «Apps I built for my own life», with invented data.
 // Each one is the real app's rule, reduced to what fits in a card.
 
-// Wallet: what is left until payday, once the bills to come are set aside. Whole dollars.
-export const PAYDAY_IN = 9
-export const BALANCE = 1840
-export const BILLS: [name: string, amount: number][] = [
-  ['Rent', 900],
-  ['Electricity', 62],
-  ['Phone', 25],
+// Wallet: who owes whom. Each entry moves the account with one person; a gift moves nothing.
+export type Entry = { what: string; kind: 'i-paid-for-both' | 'they-paid-for-both' | 'they-paid-me' | 'gift'; amount: number }
+export const ENTRIES: Entry[] = [
+  { what: 'I paid dinner for both', kind: 'i-paid-for-both', amount: 84 },
+  { what: 'She paid the taxi for both', kind: 'they-paid-for-both', amount: 20 },
+  { what: 'She paid me back', kind: 'they-paid-me', amount: 40 },
+  { what: 'She gave me a gift', kind: 'gift', amount: 25 },
 ]
 
-export const billsTotal = BILLS.reduce((sum, [, amount]) => sum + amount, 0)
-
-/** What can be spent before payday, and per day, after spending something extra now. */
-export function spendable(extra: number) {
-  const left = BALANCE - billsTotal - extra
-  return { left, perDay: Math.floor(Math.max(0, left) / PAYDAY_IN) }
+/** What the other person owes me after those entries; below zero, I owe them. */
+export function owed(entries: Entry[]) {
+  const effect = ({ kind, amount }: Entry) =>
+    kind === 'i-paid-for-both' ? amount / 2 : kind === 'they-paid-for-both' ? -amount / 2 : kind === 'they-paid-me' ? -amount : 0
+  return entries.reduce((sum, entry) => sum + effect(entry), 0)
 }
 
 // Jarvis: every tool has a permission level, and the level decides what happens, not the model.

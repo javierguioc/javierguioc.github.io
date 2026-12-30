@@ -11,7 +11,7 @@ export type PersonalApp = { title: 'Wallet' | 'Jarvis' | 'Fitness'; what: string
 export const personalApps: PersonalApp[] = [
   {
     title: 'Wallet',
-    what: 'My personal finances: accounts, budgets, and how much I can really spend before payday.',
+    what: 'My own ledger: what goes in and out, and who owes whom after a dinner or a trip.',
     learned:
       'I wrote the first version by hand in 2023, to practice hexagonal architecture, domain-driven design and acceptance tests. Since 2026 I grow it with AI coding agents, and that taught me to direct them on code I know well.',
     stack: ['TypeScript', 'Node.js', 'React', 'SQLite', 'LangGraph', 'Docker'],
@@ -30,6 +30,16 @@ export const personalApps: PersonalApp[] = [
       'What I study in my master’s, on data I produce: it predicts strength with gradient boosting, and with something simpler while there is little data. Also, how to never lose a set when the gym has no signal.',
     stack: ['Python', 'FastAPI', 'scikit-learn', 'React', 'TypeScript', 'Apple Health'],
   },
+]
+
+/** The apps side by side, each in its phone. Mockups: the screens hold invented data. */
+export type OnPhone = { name: string; href: string; what: string; image: string; alt: string; light?: boolean }
+export const onPhones: OnPhone[] = [
+  { name: 'Fitness', href: '#fitness', what: 'Workouts, food and sleep', image: '/phones/fitness.webp', alt: 'Fitness: today’s push workout with five exercises, supplements, steps, sleep and water' },
+  { name: 'Jarvis', href: '#jarvis', what: 'Asks before it acts', image: '/phones/jarvis.webp', alt: 'Jarvis: a chat where it writes an email to Ana and waits for a yes before sending it' },
+  { name: 'Closer', href: '#closer', what: 'One goal, and how close it is', image: '/phones/closer.webp', alt: 'Closer: a ring at 31% of the goal and how much closer today got you' },
+  { name: 'NLP Lab', href: '#nlp-lab', what: 'Inside language models', image: '/phones/nlp.webp', alt: 'NLP Lab: a sentence about a gift, read as joy with 87%' },
+  { name: 'Wallet', href: '#wallet', what: 'Who owes whom', image: '/phones/wallet.webp', alt: 'Wallet: a list of friends with what each one owes or is owed', light: true },
 ]
 
 /** Six experiments with language models, in one app. */
